@@ -23,7 +23,7 @@ button[disabled]{opacity:.6;cursor:wait}
   <p>Inserisci la password che ti è stata inviata.</p>
   <form id="g" novalidate>
     <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required autofocus>
     <button id="go" type="submit">Apri</button>
     <p class="err" id="err" role="alert"></p>
   </form>
@@ -43,10 +43,10 @@ const f=document.getElementById('g'),b=document.getElementById('go'),e=document.
 f.addEventListener('submit',async ev=>{
   ev.preventDefault(); if(!i.value){e.textContent='Scrivi la password per continuare.';return;}
   b.disabled=true;b.textContent='Apertura…';e.textContent='';
-  try{await open(i.value)}catch(_){b.disabled=false;b.textContent='Apri';e.textContent='Password non corretta. Controllala e riprova.';i.select();}
+  try{await open(i.value.trim().toLowerCase())}catch(_){b.disabled=false;b.textContent='Apri';e.textContent='Password non corretta. Controllala e riprova.';i.select();}
 });
 let saved=null;try{saved=sessionStorage.getItem('anteprima-pw')}catch(_){}
-if(saved) open(saved).catch(()=>{});
+if(saved) open(saved).catch(()=>{try{sessionStorage.removeItem('anteprima-pw')}catch(_){}});
 }
 </script>
 </body></html>
